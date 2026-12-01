@@ -1,4 +1,4 @@
-import { findModelByCode, checkIsWorker } from './gallery.js?v=18.5';
+import { findModelByCode, checkIsWorker } from './gallery.js?v=18.6';
 import { classifyBarcodeLookupResult } from '../../services/barcode_lookup_logic.js';
 import {
     classifyCameraError,
@@ -641,7 +641,6 @@ async function onScanSuccess(decodedText) {
         const result = classifyBarcodeLookupResult(rawModel, isStaff);
 
         if (result.status === 'found_active') {
-            showToast(`تم مسح الباركود بنجاح. الموديل: ${result.model.name}`, 'success');
             await window.openModelViewer(result.model.id, false, result.model);
             // Failsafe: if modal didn't open for any reason, unlock and resume
             const modal = document.getElementById('model-viewer-modal');
@@ -649,7 +648,6 @@ async function onScanSuccess(decodedText) {
                 resumeScannerSafely();
             }
         } else if (result.status === 'found_inactive') {
-            showToast(`تم العثور على الموديل (غير مفعل بالمعرض): ${result.model.name}`, 'warning');
             await window.openModelViewer(result.model.id, false, result.model);
             const modal = document.getElementById('model-viewer-modal');
             if (!modal || modal.classList.contains('hidden')) {
@@ -692,10 +690,8 @@ async function handleManualCodeSubmit() {
         const result = classifyBarcodeLookupResult(rawModel, isStaff);
 
         if (result.status === 'found_active') {
-            showToast(`تم العثور على الموديل: ${result.model.name}`, 'success');
             await window.openModelViewer(result.model.id, false, result.model);
         } else if (result.status === 'found_inactive') {
-            showToast(`تم العثور على الموديل (غير مفعل بالمعرض): ${result.model.name}`, 'warning');
             await window.openModelViewer(result.model.id, false, result.model);
         } else {
             const notFoundMsg = isStaff

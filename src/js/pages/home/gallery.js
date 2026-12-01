@@ -1589,15 +1589,8 @@ window.openModelViewer = async (id, skipHistory = false, modelOverride = null) =
                             </div>
                         </div>
 
-                        <div class="mt-4 pt-3 border-t border-devo-gray/50 sticky bottom-0 bg-devo-dark/95 backdrop-blur-md pb-1 z-10 flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <div id="model-cart-auto-status" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-devo-success bg-devo-success/10 border border-devo-success/30 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl transition-all">
-                                    <i class="ph ph-check-circle text-sm sm:text-base font-bold"></i>
-                                    <span id="model-cart-auto-status-text">الحفظ فوري بالسلة ✓</span>
-                                </div>
-                                <span id="model-selected-total-footer-badge" class="hidden text-[11px] sm:text-xs font-bold text-devo-orange bg-devo-orange/15 border border-devo-orange/30 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl whitespace-nowrap">0 سيريه</span>
-                            </div>
-                            <button id="save-model-cart-btn" onclick="goToCartFromViewer()" class="py-2 sm:py-2.5 px-3.5 sm:px-5 bg-gradient-to-r from-devo-orange to-orange-600 hover:from-devo-orangeHover hover:to-orange-700 text-white rounded-xl text-xs sm:text-sm font-black shadow-lg shadow-devo-orange/20 transition-all flex items-center justify-center gap-1.5 active:scale-95 group shrink-0">
+                        <div class="mt-3 pt-2 border-t border-devo-gray/40 sticky bottom-0 bg-devo-dark/95 backdrop-blur-md pb-1 z-10 flex items-center justify-end">
+                            <button id="save-model-cart-btn" onclick="goToCartFromViewer()" class="w-full py-2 sm:py-2.5 px-4 bg-gradient-to-r from-devo-orange to-orange-600 hover:from-devo-orangeHover hover:to-orange-700 text-white rounded-xl text-xs sm:text-sm font-black shadow-md shadow-devo-orange/20 transition-all flex items-center justify-center gap-1.5 active:scale-95 group whitespace-nowrap">
                                 <i class="ph ph-shopping-cart text-base sm:text-lg group-hover:scale-110 transition-transform"></i>
                                 <span id="save-model-cart-btn-text">معاينة السلة</span>
                             </button>
@@ -2145,18 +2138,6 @@ export function updateColorRowUIFast(model, colorId) {
             rowCard.classList.add('border-devo-gray');
         }
     }
-
-    // 3. تأكيد الحفظ الفوري بالفوتر
-    const autoStatus = document.getElementById('model-cart-auto-status');
-    const autoStatusText = document.getElementById('model-cart-auto-status-text');
-    if (autoStatus && autoStatusText) {
-        autoStatusText.textContent = 'تم الحفظ بالسلة ✓';
-        autoStatus.classList.add('bg-devo-success/20', 'border-devo-success/50');
-        setTimeout(() => {
-            if (autoStatusText) autoStatusText.textContent = 'الحفظ فوري بالسلة ✓';
-            if (autoStatus) autoStatus.classList.remove('bg-devo-success/20', 'border-devo-success/50');
-        }, 800);
-    }
 }
 window.updateColorRowUIFast = updateColorRowUIFast;
 
@@ -2184,16 +2165,6 @@ export function updateModelSaveButtonSummary(modelId) {
             summaryBadge.classList.remove('hidden');
         } else {
             summaryBadge.classList.add('hidden');
-        }
-    }
-
-    const footerTotalBadge = document.getElementById('model-selected-total-footer-badge');
-    if (footerTotalBadge) {
-        if (total > 0) {
-            footerTotalBadge.textContent = `${total} سيريه بالسلة`;
-            footerTotalBadge.classList.remove('hidden');
-        } else {
-            footerTotalBadge.classList.add('hidden');
         }
     }
 
